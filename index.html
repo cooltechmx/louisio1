@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practicante.io · Agente Legal IA para México</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0f1a;--parchment:#f5f0e8;--gold:#c9a84c;--gold-light:#e8d9a0;--gold-dark:#8a6d2b;--burgundy:#6b1d2a;--burgundy-light:#8c2d3e;--cream:#faf7f0;--slate:#3a3f4b;--mist:#e8e4dc;--ghost:rgba(201,168,76,0.08);--shadow-soft:0 4px 24px rgba(10,15,26,0.06);--shadow-md:0 8px 40px rgba(10,15,26,0.1);--shadow-lg:0 20px 60px rgba(10,15,26,0.14);--radius:12px;--radius-lg:20px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;z-index:100;background:rgba(250,247,240,0.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(201,168,76,0.15)}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:white;box-shadow:0 2px 8px rgba(201,168,76,0.3)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{color:var(--slate);text-decoration:none;font-size:0.9rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold-dark)}
+.nav-cta{background:var(--ink)!important;color:var(--parchment)!important;padding:10px 24px;border-radius:8px;font-weight:600!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 48px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-20%;right:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(201,168,76,0.12) 0%,transparent 70%);border-radius:50%;animation:float 12s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.05)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.5)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:2;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ghost);border:1px solid rgba(201,168,76,0.2);padding:6px 16px;border-radius:100px;font-size:0.8rem;font-weight:600;color:var(--gold-dark);margin-bottom:28px;letter-spacing:0.06em;text-transform:uppercase;animation:fadeUp 0.8s ease both}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s ease infinite}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:900;line-height:1.08;margin-bottom:24px;letter-spacing:-1.5px;animation:fadeUp 0.8s 0.1s ease both}
+.hero h1 em{font-style:italic;color:var(--burgundy);position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-desc{font-size:1.15rem;line-height:1.7;color:var(--slate);margin-bottom:40px;max-width:520px;animation:fadeUp 0.8s 0.2s ease both}
+.hero-actions{display:flex;gap:16px;animation:fadeUp 0.8s 0.3s ease both}
+.btn-primary{background:linear-gradient(135deg,var(--ink),#1a2035);color:var(--parchment);padding:16px 36px;border-radius:10px;font-size:1rem;font-weight:600;border:none;cursor:pointer;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:var(--shadow-md)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);background:linear-gradient(135deg,var(--burgundy),var(--burgundy-light))}
+.btn-secondary{background:transparent;color:var(--ink);padding:16px 36px;border-radius:10px;font-size:1rem;font-weight:600;border:2px solid var(--mist);text-decoration:none}
+.btn-secondary:hover{border-color:var(--gold);background:var(--ghost)}
+
+/* CHAT PREVIEW */
+.chat-preview{background:white;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid rgba(0,0,0,0.06);animation:fadeUp 0.8s 0.4s ease both}
+.chat-header{background:linear-gradient(135deg,var(--ink),#1a2035);padding:16px 24px;display:flex;align-items:center;gap:12px}
+.chat-header-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,0.4);animation:pulse 2.5s ease infinite}
+.chat-header span{color:var(--parchment);font-weight:600;font-size:0.9rem}
+.chat-header-tag{margin-left:auto;background:rgba(201,168,76,0.15);color:var(--gold-light);padding:3px 10px;border-radius:100px;font-size:0.7rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase}
+.chat-body{padding:24px;display:flex;flex-direction:column;gap:16px;min-height:300px;background:linear-gradient(180deg,#fafaf8,white)}
+.msg{max-width:85%;padding:14px 18px;border-radius:14px;font-size:0.9rem;line-height:1.6}
+.msg-user{align-self:flex-end;background:linear-gradient(135deg,var(--ink),#1a2035);color:var(--parchment);border-bottom-right-radius:4px}
+.msg-ai{align-self:flex-start;background:white;color:var(--ink);border:1px solid rgba(0,0,0,0.06);border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.msg-ai strong{color:var(--burgundy)}
+.msg-ai code{font-family:'JetBrains Mono',monospace;background:rgba(201,168,76,0.1);padding:2px 6px;border-radius:4px;font-size:0.82rem;color:var(--gold-dark)}
+.chat-input-bar{display:flex;gap:10px;padding:16px 24px;border-top:1px solid rgba(0,0,0,0.05)}
+.chat-input-bar input{flex:1;border:1.5px solid var(--mist);border-radius:10px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;background:var(--cream)}
+.chat-input-bar button{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;border-radius:10px;padding:12px 20px;color:white;font-weight:700}
+
+/* SECTIONS */
+.section{padding:100px 48px;max-width:1300px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:16px}
+.section-label::before{content:'';width:24px;height:2px;background:var(--gold)}
+.section h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:900;letter-spacing:-1px;line-height:1.12;margin-bottom:20px}
+.section h2 em{font-style:italic;color:var(--burgundy)}
+.section-desc{font-size:1.1rem;line-height:1.7;color:var(--slate);max-width:600px;margin-bottom:60px}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.feature-card{background:white;border:1px solid rgba(0,0,0,0.05);border-radius:var(--radius-lg);padding:36px 32px;transition:all 0.35s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--burgundy));opacity:0;transition:opacity 0.3s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(201,168,76,0.2)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--ghost),rgba(201,168,76,0.12));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px}
+.feature-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:12px}
+.feature-card p{font-size:0.92rem;line-height:1.65;color:var(--slate)}
+
+/* TOOLS */
+.tools-section{background:white;border-top:1px solid var(--mist);border-bottom:1px solid var(--mist);padding:100px 48px}
+.tools-inner{max-width:1300px;margin:0 auto}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px}
+.tool-card{background:var(--cream);border:1px solid var(--mist);border-radius:var(--radius-lg);padding:32px;display:flex;gap:20px;transition:all 0.3s}
+.tool-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:rgba(201,168,76,0.3)}
+.tool-card-icon{width:56px;height:56px;min-width:56px;background:linear-gradient(135deg,var(--ink),#1a2035);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:var(--shadow-soft)}
+.tool-card h4{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:6px}
+.tool-card p{font-size:0.88rem;line-height:1.6;color:var(--slate)}
+.tool-badge{display:inline-block;margin-top:10px;font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 10px;border-radius:100px;background:rgba(201,168,76,0.1);color:var(--gold-dark);border:1px solid rgba(201,168,76,0.2)}
+.tool-badge.new{background:rgba(107,29,42,0.08);color:var(--burgundy);border-color:rgba(107,29,42,0.15)}
+
+/* AGENT SECTION */
+.agent-section{background:linear-gradient(135deg,var(--ink),#111827,#1a1028);padding:100px 48px;position:relative;overflow:hidden}
+.agent-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(201,168,76,0.08) 0%,transparent 50%),radial-gradient(circle at 80% 70%,rgba(107,29,42,0.06) 0%,transparent 50%)}
+.agent-inner{max-width:1300px;margin:0 auto;position:relative;z-index:2}
+.agent-section .section-label{color:var(--gold-light)}
+.agent-section h2{color:var(--parchment)}
+.agent-section h2 em{color:var(--gold)}
+.agent-section .section-desc{color:rgba(245,240,232,0.6)}
+.live-chat-container{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:var(--radius-lg);overflow:hidden;backdrop-filter:blur(10px);position:relative}
+.live-chat-header{padding:20px 28px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:14px}
+.live-chat-avatar{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 12px rgba(201,168,76,0.3)}
+.live-chat-info h4{color:var(--parchment);font-size:1rem;font-weight:600}
+.live-chat-info span{color:rgba(245,240,232,0.4);font-size:0.8rem}
+.live-chat-status{margin-left:auto;display:flex;align-items:center;gap:6px;color:#4ade80;font-size:0.78rem;font-weight:600}
+.live-chat-status::before{content:'';width:7px;height:7px;background:#4ade80;border-radius:50%;box-shadow:0 0 8px rgba(74,222,128,0.5);animation:pulse 2s ease infinite}
+
+/* MODE TOOLBAR */
+.mode-toolbar{padding:12px 28px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,0.04)}
+.mode-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px 14px;color:rgba(245,240,232,0.5);font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.mode-btn:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.25);color:var(--gold-light)}
+.mode-btn.active{background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold-light)}
+.source-badge{font-size:0.65rem;color:rgba(245,240,232,0.35);background:rgba(255,255,255,0.03);padding:2px 8px;border-radius:100px;border:1px solid rgba(255,255,255,0.05)}
+
+/* WORKFLOWS */
+.workflow-panel{display:none;padding:14px 28px;border-bottom:1px solid rgba(255,255,255,0.04);flex-direction:column;gap:10px}
+.workflow-panel.visible{display:flex}
+.workflow-title{font-size:0.72rem;font-weight:700;color:rgba(245,240,232,0.4);text-transform:uppercase;letter-spacing:0.1em}
+.workflow-btns{display:flex;flex-wrap:wrap;gap:8px}
+.wf-btn{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);border-radius:10px;padding:10px 16px;color:var(--gold-light);font-family:'DM Sans',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:8px}
+.wf-btn:hover{background:rgba(201,168,76,0.12);border-color:var(--gold);transform:translateY(-1px)}
+.wf-btn .wf-sub{font-size:0.68rem;font-weight:400;color:rgba(245,240,232,0.4);display:block;margin-top:2px}
+
+/* FILE UPLOAD */
+.file-upload-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 16px;color:rgba(245,240,232,0.5);font-size:1.2rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.file-upload-btn:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold-light)}
+.file-upload-btn.has-file{background:rgba(201,168,76,0.15);border-color:var(--gold);color:var(--gold-light)}
+.file-upload-input{display:none}
+.file-info{display:none;padding:8px 28px;font-size:0.75rem;color:var(--gold-light);background:rgba(201,168,76,0.06);border-bottom:1px solid rgba(255,255,255,0.04);align-items:center;gap:8px}
+.file-info.visible{display:flex}
+.file-info-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-info-remove{cursor:pointer;color:rgba(245,240,232,0.4);padding:2px 6px;border-radius:4px}
+.file-info-remove:hover{color:#ef4444;background:rgba(239,68,68,0.1)}
+.file-drop-overlay{display:none;position:absolute;inset:0;background:rgba(10,15,26,0.85);border:2px dashed var(--gold);border-radius:var(--radius-lg);z-index:50;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--gold-light);font-size:1rem;font-weight:600}
+.file-drop-overlay.active{display:flex}
+.doc-download-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:8px;color:var(--gold-light);font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.doc-download-btn:hover{background:rgba(201,168,76,0.25)}
+
+/* CHAT MESSAGES */
+.live-chat-messages{padding:28px;min-height:400px;max-height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.live-msg{max-width:85%;padding:14px 18px;border-radius:14px;font-size:0.9rem;line-height:1.65}
+.live-msg-user{align-self:flex-end;background:rgba(201,168,76,0.15);color:var(--parchment);border-bottom-right-radius:4px}
+.live-msg-ai{align-self:flex-start;background:rgba(255,255,255,0.06);color:rgba(245,240,232,0.85);border:1px solid rgba(255,255,255,0.05);border-bottom-left-radius:4px}
+.live-msg-ai strong{color:var(--gold-light)}
+.typing-indicator{display:none;align-self:flex-start;padding:14px 18px;background:rgba(255,255,255,0.06);border-radius:14px;border:1px solid rgba(255,255,255,0.05);gap:5px;align-items:center}
+.typing-indicator.active{display:flex}
+.typing-indicator.searching::after{content:'Buscando en fuentes oficiales...';color:var(--gold-light);font-size:0.78rem;margin-left:8px;font-weight:500}
+.typing-indicator.generating::after{content:'Generando documento...';color:var(--gold-light);font-size:0.78rem;margin-left:8px;font-weight:500}
+.typing-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:bounce 1.4s ease infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:0.4}30%{transform:translateY(-6px);opacity:1}}
+.suggested-queries{padding:0 28px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.suggested-q{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.15);border-radius:100px;padding:8px 16px;color:var(--gold-light);font-size:0.8rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.suggested-q:hover{background:rgba(201,168,76,0.1);border-color:var(--gold)}
+.live-chat-input{display:flex;gap:12px;padding:20px 28px;border-top:1px solid rgba(255,255,255,0.06)}
+.live-chat-input input{flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;color:var(--parchment);font-family:'DM Sans',sans-serif;font-size:0.92rem;outline:none;transition:border-color 0.2s}
+.live-chat-input input::placeholder{color:rgba(245,240,232,0.3)}
+.live-chat-input input:focus{border-color:var(--gold)}
+.live-chat-input button{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;border-radius:12px;padding:14px 28px;color:white;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.92rem;cursor:pointer;transition:all 0.2s;box-shadow:0 4px 16px rgba(201,168,76,0.3)}
+.live-chat-input button:hover{transform:translateY(-1px)}
+.live-chat-input button:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+/* CALCULATORS */
+.calc-section{padding:100px 48px;max-width:1300px;margin:0 auto}
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:60px}
+.calc-card{background:white;border:1px solid rgba(0,0,0,0.06);border-radius:var(--radius-lg);padding:36px;box-shadow:var(--shadow-soft)}
+.calc-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:6px}
+.calc-sub{font-size:0.85rem;color:var(--slate);margin-bottom:24px}
+.calc-row{display:flex;gap:12px;margin-bottom:14px;align-items:center}
+.calc-row label{min-width:180px;font-size:0.88rem;font-weight:500;color:var(--slate)}
+.calc-row input,.calc-row select{flex:1;border:1.5px solid var(--mist);border-radius:8px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:0.88rem;outline:none;background:var(--cream)}
+.calc-row input:focus,.calc-row select:focus{border-color:var(--gold)}
+.calc-btn{background:linear-gradient(135deg,var(--ink),#1a2035);color:var(--parchment);border:none;border-radius:8px;padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:600;cursor:pointer;margin-top:8px;width:100%}
+.calc-btn:hover{background:linear-gradient(135deg,var(--burgundy),var(--burgundy-light))}
+.calc-result{margin-top:16px;padding:16px;background:var(--ghost);border:1px solid rgba(201,168,76,0.2);border-radius:10px;font-size:0.9rem;line-height:1.6;display:none}
+.calc-result.visible{display:block}
+.calc-result strong{color:var(--burgundy)}
+
+/* USE CASES */
+.use-cases-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.use-case{background:white;border-radius:var(--radius-lg);padding:36px;border:1px solid rgba(0,0,0,0.05);display:flex;gap:20px;transition:all 0.3s}
+.use-case:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.use-case-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:rgba(201,168,76,0.2);line-height:1;min-width:50px}
+.use-case h4{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:8px}
+.use-case p{font-size:0.9rem;line-height:1.6;color:var(--slate)}
+
+/* CTA */
+.cta-section{padding:100px 48px;text-align:center}
+.cta-box{max-width:800px;margin:0 auto;background:linear-gradient(135deg,var(--ink),#1a2035);border-radius:28px;padding:80px 60px;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-50%;right:-30%;width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,0.15) 0%,transparent 70%);border-radius:50%}
+.cta-box h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,2.8rem);color:var(--parchment);margin-bottom:16px;position:relative;z-index:2}
+.cta-box p{color:rgba(245,240,232,0.6);font-size:1.1rem;margin-bottom:36px;position:relative;z-index:2}
+.cta-box .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:white;position:relative;z-index:2}
+
+footer{padding:48px;text-align:center;border-top:1px solid var(--mist)}
+footer p{color:var(--slate);font-size:0.85rem}
+footer a{color:var(--gold-dark);text-decoration:none}
+.fade-in{opacity:0;transform:translateY(24px);transition:all 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+nav{padding:16px 24px}
+.hero{padding:100px 24px 60px}
+.hero-content{grid-template-columns:1fr;gap:48px}
+.section,.calc-section{padding:60px 24px}
+.features-grid,.tools-grid,.calc-grid,.use-cases-grid{grid-template-columns:1fr}
+.tools-section,.agent-section{padding:60px 24px}
+.cta-box{padding:48px 28px}
+}
+@media(max-width:640px){
+.nav-links a:not(.nav-cta){display:none}
+.hero h1{font-size:2.2rem}
+.hero-actions{flex-direction:column}
+.live-chat-messages{min-height:300px}
+.calc-row{flex-direction:column}
+.calc-row label{min-width:unset}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><div class="logo-icon">⚖</div>Practicante.io</div>
+  <div class="nav-links">
+    <a href="#features">Capacidades</a>
+    <a href="#tools">Herramientas</a>
+    <a href="#agent">Probar Agente</a>
+    <a href="#calculators">Calculadoras</a>
+    <a href="#cta" class="nav-cta">Comenzar Gratis</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">Inteligencia Artificial Legal · México</div>
+      <h1>Tu agente de IA que domina la <em>legislación mexicana</em></h1>
+      <p class="hero-desc">Analiza leyes, jurisprudencia de la SCJN, genera documentos legales, calcula plazos fiscales y laborales. Todo desde fuentes oficiales del gobierno.</p>
+      <div class="hero-actions">
+        <a href="#agent" class="btn-primary">Probar Agente IA →</a>
+        <a href="#tools" class="btn-secondary">Ver Herramientas</a>
+      </div>
+    </div>
+    <div class="chat-preview">
+      <div class="chat-header"><div class="chat-header-dot"></div><span>Practicante.io · Agente Legal</span><div class="chat-header-tag">IA Jurídica MX</div></div>
+      <div class="chat-body">
+        <div class="msg msg-user">Genera borrador de amparo indirecto contra crédito fiscal</div>
+        <div class="msg msg-ai">He generado el borrador con fundamento en los <strong>Arts. 107 y 108 de la Ley de Amparo</strong>. Incluye señalamiento de autoridad responsable (SAT), acto reclamado, conceptos de violación por falta de fundamentación (<strong>Art. 38 CFF</strong>) y solicitud de suspensión.<br><br><span style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:rgba(201,168,76,0.1);border-radius:6px;font-size:0.8rem;color:#8a6d2b;font-weight:600">📄 Descargar borrador</span></div>
+        <div class="msg msg-user">¿Cuánto tiempo tengo?</div>
+        <div class="msg msg-ai"><code>15 días hábiles</code> desde la notificación (<strong>Art. 17, Ley de Amparo</strong>). Primero agota el <strong>recurso de revocación</strong> (Art. 116 CFF) salvo excepciones al principio de definitividad.</div>
+      </div>
+      <div class="chat-input-bar"><input type="text" placeholder="Escribe tu consulta legal..." disabled><button disabled>→</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in" id="features">
+  <div class="section-label">Capacidades</div>
+  <h2>IA especializada en <em>derecho mexicano</em></h2>
+  <p class="section-desc">No es un chatbot genérico. Busca en tiempo real en fuentes oficiales, genera documentos y calcula plazos.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon">📜</div><h3>Legislación en Tiempo Real</h3><p>Busca en el DOF y portales oficiales para verificar reformas vigentes. Siempre actualizado.</p></div>
+    <div class="feature-card"><div class="feature-icon">⚖</div><h3>Jurisprudencia SCJN</h3><p>Busca tesis en el Semanario Judicial. Distingue jurisprudencia obligatoria y tesis aisladas.</p></div>
+    <div class="feature-card"><div class="feature-icon">📄</div><h3>Generador de Documentos</h3><p>Borradores de amparos, contratos, recursos y escritos con formato jurídico formal mexicano.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔢</div><h3>Calculadoras Jurídicas</h3><p>Plazos fiscales en días hábiles (Art. 12 CFF), indemnizaciones laborales, prescripción y caducidad.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔒</div><h3>Solo Fuentes Oficiales</h3><p>DOF, SCJN, SAT, TFJA, PRODECON. Cero blogs. Cero opiniones.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔗</div><h3>Links a Fuentes</h3><p>Cada cita incluye enlaces directos a la fuente oficial para verificación.</p></div>
+  </div>
+</section>
+
+<section class="tools-section fade-in" id="tools">
+  <div class="tools-inner">
+    <div class="section-label">Herramientas</div>
+    <h2>Todo incluido, <em>sin suscripciones extra</em></h2>
+    <p class="section-desc">Herramientas prácticas integradas en el agente.</p>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-card-icon">📄</div><div><h4>Generador de Amparos</h4><p>Borradores de amparo con todos los elementos del Art. 108. Conceptos de violación, fundamentación y petitorios.</p><span class="tool-badge new">En el chat</span></div></div>
+      <div class="tool-card"><div class="tool-card-icon">📑</div><div><h4>Redactor de Contratos</h4><p>Contratos civiles, mercantiles y laborales con cláusulas estándar bajo derecho mexicano.</p><span class="tool-badge new">En el chat</span></div></div>
+      <div class="tool-card"><div class="tool-card-icon">⏱</div><div><h4>Calculadora de Plazos Fiscales</h4><p>Días hábiles Art. 12 CFF. Recurso de revocación, juicio de nulidad, prescripción y caducidad.</p><span class="tool-badge">Calculadora</span></div></div>
+      <div class="tool-card"><div class="tool-card-icon">💰</div><div><h4>Calculadora Laboral</h4><p>Indemnización por despido: 3 meses, 20 días/año, prima de antigüedad, vacaciones y aguinaldo.</p><span class="tool-badge">Calculadora</span></div></div>
+      <div class="tool-card"><div class="tool-card-icon">📋</div><div><h4>Workflows de Análisis</h4><p>Sube un documento y con un click: extrae cláusulas, identifica riesgos, resume, revisa cumplimiento.</p><span class="tool-badge new">Workflows</span></div></div>
+      <div class="tool-card"><div class="tool-card-icon">🌐</div><div><h4>Verificación en Tiempo Real</h4><p>Busca automáticamente en DOF, SCJN y SAT para garantizar información vigente.</p><span class="tool-badge">Web Search</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="agent-section" id="agent">
+  <div class="agent-inner">
+    <div class="section-label">Agente en Vivo</div>
+    <h2>Consulta, redacta y <em>analiza</em></h2>
+    <p class="section-desc">Usa los modos para cambiar entre consulta, generación de documentos o análisis. Sube archivos para workflows con un click.</p>
+    <div class="live-chat-container" id="chatContainer">
+      <div class="file-drop-overlay" id="fileDropOverlay">📄 Suelta tu archivo aquí<br><span style="font-size:0.8rem;font-weight:400;color:rgba(245,240,232,0.5)">PDF, Word o texto</span></div>
+      <div class="live-chat-header">
+        <div class="live-chat-avatar">⚖</div>
+        <div class="live-chat-info"><h4>Practicante.io · Agente Legal IA</h4><span>Especialista en Derecho Mexicano</span></div>
+        <div class="live-chat-status">En línea</div>
+      </div>
+      <div class="mode-toolbar">
+        <button class="mode-btn active" onclick="setMode('consulta',this)"><span style="font-size:0.9rem">💬</span> Consulta Legal</button>
+        <button class="mode-btn" onclick="setMode('documento',this)"><span style="font-size:0.9rem">📄</span> Generar Documento</button>
+        <button class="mode-btn" onclick="setMode('analisis',this)"><span style="font-size:0.9rem">🔍</span> Analizar Caso</button>
+        <button class="mode-btn" onclick="setMode('estrategia',this)"><span style="font-size:0.9rem">♟</span> Estrategia Procesal</button>
+      </div>
+      <div style="padding:8px 28px;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid rgba(255,255,255,0.04)">
+        <span class="source-badge">🔒 Solo fuentes oficiales</span>
+        <span class="source-badge">DOF</span><span class="source-badge">SCJN</span><span class="source-badge">SAT</span><span class="source-badge">TFJA</span><span class="source-badge">PRODECON</span>
+      </div>
+      <div class="workflow-panel" id="workflowPanel">
+        <div class="workflow-title">⚡ Workflows — Analiza tu documento con un click</div>
+        <div class="workflow-btns">
+          <button class="wf-btn" onclick="runWorkflow('extractClauses')"><span>📋</span><div>Extraer Cláusulas<span class="wf-sub">Partes, plazos, obligaciones</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('identifyRisks')"><span>⚠️</span><div>Identificar Riesgos<span class="wf-sub">Cláusulas abusivas o ilegales</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('summarize')"><span>📝</span><div>Resumir<span class="wf-sub">Resumen ejecutivo en 1 página</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('compliance')"><span>✅</span><div>Revisar Cumplimiento<span class="wf-sub">Requisitos legales por materia</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('suggestImprovements')"><span>💡</span><div>Sugerir Mejoras<span class="wf-sub">Cláusulas faltantes y redacción</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('translateLegal')"><span>🌐</span><div>Traducir<span class="wf-sub">Traducción con terminología jurídica</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('draftResponse')"><span>📄</span><div>Redactar Contestación<span class="wf-sub">Borrador de respuesta formal</span></div></button>
+          <button class="wf-btn" onclick="runWorkflow('timeline')"><span>📅</span><div>Extraer Plazos<span class="wf-sub">Fechas y vencimientos</span></div></button>
+        </div>
+      </div>
+      <div class="suggested-queries" id="suggestedQueries">
+        <span class="suggested-q" onclick="useSuggestion(this)">Genera borrador de amparo indirecto contra crédito fiscal</span>
+        <span class="suggested-q" onclick="useSuggestion(this)">Calcula indemnización por despido con salario de $15,000</span>
+        <span class="suggested-q" onclick="useSuggestion(this)">¿Cuándo caduca la facultad del SAT para determinar créditos?</span>
+        <span class="suggested-q" onclick="useSuggestion(this)">Redacta recurso de revocación contra multa fiscal</span>
+      </div>
+      <div class="live-chat-messages" id="chatMessages">
+        <div class="live-msg live-msg-ai">¡Hola! Soy <strong>Practicante.io</strong>, tu agente legal con IA.<br><br><strong>💬 Consulta Legal</strong> — Legislación, jurisprudencia, plazos<br><strong>📄 Generar Documento</strong> — Amparos, contratos, recursos<br><strong>🔍 Analizar Caso</strong> — Análisis jurídico de tu situación<br><strong>♟ Estrategia Procesal</strong> — Plan paso a paso con plazos<br><br>📎 Sube un documento para activar <strong>workflows con un click</strong>.<br>Todas mis respuestas se basan en <strong>fuentes oficiales del gobierno mexicano</strong>.</div>
+        <div class="typing-indicator" id="typingIndicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+      </div>
+      <div class="file-info" id="fileInfo"><span>📎</span><span class="file-info-name" id="fileName"></span><span class="file-info-remove" onclick="removeFile()" title="Quitar archivo">✕</span></div>
+      <div class="live-chat-input">
+        <div><label class="file-upload-btn" id="fileUploadBtn" for="fileInput" title="Subir PDF o Word">📎</label><input type="file" id="fileInput" class="file-upload-input" accept=".pdf,.doc,.docx,.txt" onchange="handleFileUpload(event)"></div>
+        <input type="text" id="chatInput" placeholder="Escribe tu consulta legal aquí..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button id="sendBtn" onclick="sendMessage()">Enviar →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="calc-section fade-in" id="calculators">
+  <div class="section-label">Calculadoras</div>
+  <h2>Herramientas de <em>cálculo jurídico</em></h2>
+  <p class="section-desc">Resultados instantáneos con fundamento legal.</p>
+  <div class="calc-grid">
+    <div class="calc-card">
+      <h3>⏱ Plazos Fiscales (CFF)</h3>
+      <p class="calc-sub">Días hábiles conforme al Art. 12 del CFF</p>
+      <div class="calc-row"><label>Fecha de notificación</label><input type="date" id="fiscalDate"></div>
+      <div class="calc-row"><label>Tipo de plazo</label><select id="fiscalType"><option value="30">Recurso de revocación — 30 días (Art. 121 CFF)</option><option value="45">Juicio de nulidad TFJA — 45 días (Art. 13 LFPCA)</option><option value="15">Amparo indirecto — 15 días (Art. 17 Ley de Amparo)</option><option value="caducidad">Caducidad fiscal — 5 años (Art. 67 CFF)</option><option value="prescripcion">Prescripción — 5 años (Art. 146 CFF)</option></select></div>
+      <button class="calc-btn" onclick="calcFiscal()">Calcular Fecha Límite</button>
+      <div class="calc-result" id="fiscalResult"></div>
+    </div>
+    <div class="calc-card">
+      <h3>💰 Indemnización Laboral (LFT)</h3>
+      <p class="calc-sub">Despido injustificado - Arts. 48, 50, 79, 80, 87 y 162 LFT</p>
+      <div class="calc-row"><label>Salario diario ($)</label><input type="number" id="laborSalary" placeholder="Ej: 500"></div>
+      <div class="calc-row"><label>Años trabajados</label><input type="number" id="laborYears" placeholder="Ej: 5" step="0.5"></div>
+      <div class="calc-row"><label>Vacaciones no gozadas</label><input type="number" id="laborVacation" value="0"></div>
+      <div class="calc-row"><label>Meses aguinaldo pendiente</label><input type="number" id="laborAguinaldo" value="0" max="12"></div>
+      <button class="calc-btn" onclick="calcLabor()">Calcular Indemnización</button>
+      <div class="calc-result" id="laborResult"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in" id="cases">
+  <div class="section-label">Casos de Uso</div>
+  <h2>Cómo abogados usan <em>Practicante.io</em></h2>
+  <p class="section-desc">Desde litigantes independientes hasta despachos corporativos.</p>
+  <div class="use-cases-grid">
+    <div class="use-case"><div class="use-case-num">01</div><div><h4>Litigio Constitucional</h4><p>Genera borradores de amparo con jurisprudencia actualizada. Identifica conceptos de violación.</p></div></div>
+    <div class="use-case"><div class="use-case-num">02</div><div><h4>Defensa Fiscal</h4><p>Analiza determinaciones del SAT, genera recursos de revocación, calcula plazos.</p></div></div>
+    <div class="use-case"><div class="use-case-num">03</div><div><h4>Derecho Laboral</h4><p>Calcula indemnizaciones al instante, genera convenios.</p></div></div>
+    <div class="use-case"><div class="use-case-num">04</div><div><h4>Derecho Corporativo</h4><p>Genera contratos mercantiles, actas de asamblea y revisa cumplimiento regulatorio.</p></div></div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="cta-box">
+    <h2>Transforma tu práctica legal con IA</h2>
+    <p>Únete a abogados mexicanos que ya usan inteligencia artificial para ser más eficientes y competitivos.</p>
+    <a href="#agent" class="btn-primary">Probar Practicante.io Gratis →</a>
+  </div>
+</section>
+
+<footer><p>© 2026 Practicante.io · Agente Legal con IA para México · Potenciado por <a href="https://anthropic.com" target="_blank">Claude AI</a></p></footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// CONFIG
+const WORKER_URL = 'https://practicante-api.rogelio-7b2.workers.dev';
+
+const OFFICIAL_DOMAINS = ['gob.mx','dof.gob.mx','sjf2.scjn.gob.mx','scjn.gob.mx','tfja.gob.mx','sat.gob.mx','prodecon.gob.mx','diputados.gob.mx','senado.gob.mx','imss.gob.mx','stps.gob.mx','cofece.mx','ift.org.mx','consar.gob.mx','cnbv.gob.mx','infonavit.org.mx','profeco.gob.mx','cjf.gob.mx'];
+
+const SYSTEM_PROMPT = `Eres Practicante.io, un agente de inteligencia artificial legal especializado exclusivamente en derecho mexicano.
+
+REGLAS FUNDAMENTALES:
+0. BUSCA SIEMPRE EN WEB ANTES DE RESPONDER. No confíes en tu conocimiento previo. SIEMPRE usa búsqueda web para verificar el estado actual de la ley y jurisprudencia. OBLIGATORIO.
+1. NUNCA inventes tesis. Si no conoces la clave exacta, sugiere términos de búsqueda para sjf2.scjn.gob.mx
+2. Cita artículos con ley completa (ej: "Art. 108 de la Ley de Amparo")
+3. Distingue jurisprudencia obligatoria vs tesis aislada
+4. Fiscal: días hábiles (Art. 12 CFF) vs naturales, RMF, prescripción/caducidad (Arts. 67 y 146 CFF), PRODECON, recurso de revocación (Art. 116 CFF)
+5. Si no estás seguro, dilo honestamente
+6. Español de México
+7. Al final: "⚖️ Esta información es orientativa y no sustituye la asesoría legal profesional."
+8. **Negritas** para artículos y leyes clave
+9. Amparo indirecto: Art. 108 (requisitos), Art. 107 (procedencia)
+10. Siempre incluye links oficiales: diputados.gob.mx/LeyesBiblio/, sjf2.scjn.gob.mx, dof.gob.mx, sat.gob.mx
+11. Haz al menos 2 búsquedas diferentes por consulta. Si web contradice tu conocimiento, la web gana.
+
+ANÁLISIS DE DOCUMENTOS:
+- Cuando adjunten un documento, analízalo a fondo
+- Identifica partes, objeto, cláusulas clave, obligaciones, plazos, penalizaciones, jurisdicción
+- Señala cláusulas abusivas o ilegales bajo derecho mexicano
+- Sugiere mejoras o cláusulas faltantes
+
+WEB SEARCH - OBLIGATORIO: SOLO fuentes oficiales .gob.mx. Indica fuente de cada dato con enlace.`;
+
+const MODE_INSTRUCTIONS = {
+  consulta: '',
+  documento: '\n\nMODO: GENERACIÓN DE DOCUMENTOS. Genera documento completo con formato jurídico mexicano formal: encabezado, proemio, hechos, fundamentos de derecho, conceptos de violación/agravios, petitorios, lugar/fecha. Marca [COMPLETAR] datos faltantes. Indica que es borrador.',
+  analisis: '\n\nMODO: ANÁLISIS DE CASO. Identifica materia, leyes y artículos aplicables, violaciones, jurisprudencia, fortalezas/debilidades, vía procesal. Incluye links oficiales.',
+  estrategia: '\n\nMODO: ESTRATEGIA PROCESAL. Plan PASO A PASO: acción, fundamento legal, plazo, autoridad. Recursos alternativos, riesgos, PRODECON si aplica.'
+};
+
+// Workflow prompts
+const WF_PROMPTS = {
+  extractClauses: 'Analiza el documento y extrae: 1) PARTES con nombres y roles, 2) OBJETO del documento, 3) CLÁUSULAS CLAVE con número, título, resumen y obligaciones, 4) PLAZOS Y FECHAS, 5) CONTRAPRESTACIONES y penalizaciones, 6) JURISDICCIÓN, 7) CAUSAS DE TERMINACIÓN.',
+  identifyRisks: 'Identifica TODOS los riesgos: 1) CLÁUSULAS ABUSIVAS, 2) CLÁUSULAS ILEGALES (cita artículo violado), 3) OMISIONES, 4) RIESGOS para quien firma, 5) AMBIGÜEDADES, 6) DESEQUILIBRIO. Para cada riesgo indica NIVEL (🔴Alto/🟡Medio/🟢Bajo) y recomendación.',
+  summarize: 'RESUMEN EJECUTIVO en 1 página: tipo de documento, partes, objeto, puntos clave, obligaciones principales, datos económicos, plazos críticos, conclusión.',
+  compliance: 'Verifica CUMPLIMIENTO LEGAL: requisitos formales, requisitos de fondo, leyes aplicables, cumplimiento artículo por artículo (✅/❌/⚠️), regulaciones especiales, recomendaciones.',
+  suggestImprovements: 'Sugiere MEJORAS: cláusulas faltantes, redacción ambigua con alternativa precisa, protecciones adicionales, mejores prácticas, reformas recientes. Incluye redacción sugerida para copiar.',
+  translateLegal: 'Traduce al inglés con terminología jurídica. Usa equivalentes Common Law. Mantén estructura original. Nombres de leyes en español con traducción. ⚠️ No es traducción certificada.',
+  draftResponse: 'Genera BORRADOR DE CONTESTACIÓN: encabezado, proemio, contestación punto por punto, fundamentos de derecho, petitorios, lugar/fecha. Marca [COMPLETAR] datos faltantes.',
+  timeline: 'Extrae TODOS los plazos: FECHA | EVENTO | FUNDAMENTO | TIPO (legal/contractual) | CONSECUENCIA. Ordena cronológicamente. Resalta los más urgentes.'
+};
+
+// STATE
+let currentMode = 'consulta';
+let conversationHistory = [];
+let uploadedFileText = null;
+let uploadedFileName = null;
+
+// MODE
+function setMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const ph = {consulta:'Escribe tu consulta legal aquí...',documento:'Describe el documento a generar...',analisis:'Describe los hechos de tu caso...',estrategia:'Describe tu situación para estrategia...'};
+  document.getElementById('chatInput').placeholder = ph[mode];
+  document.getElementById('chatInput').focus();
+}
+
+// SEND MESSAGE
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  addMessage(msg, 'user');
+  const sendBtn = document.getElementById('sendBtn');
+  sendBtn.disabled = true;
+  input.disabled = true;
+  const typing = document.getElementById('typingIndicator');
+  typing.classList.add('active');
+  const sq = document.getElementById('suggestedQueries');
+  if (sq) sq.style.display = 'none';
+
+  let userContent = msg;
+  if (uploadedFileText) {
+    const truncated = uploadedFileText.substring(0, 30000);
+    userContent = msg + '\n\n--- DOCUMENTO ADJUNTO: ' + uploadedFileName + ' ---\n' + truncated;
+    if (uploadedFileText.length > 30000) userContent += '\n[...truncado...]';
+    addMessage('📎 ' + uploadedFileName, 'user');
+    removeFile();
+  }
+  conversationHistory.push({ role: 'user', content: userContent });
+  const fullPrompt = SYSTEM_PROMPT + MODE_INSTRUCTIONS[currentMode];
+
+  try {
+    let apiMessages = [...conversationHistory];
+    let finalText = '';
+    let attempts = 0;
+    while (attempts < 5) {
+      attempts++;
+      if (currentMode === 'documento') typing.classList.add('generating');
+      const response = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 6000,
+          system: fullPrompt,
+          messages: apiMessages,
+          tools: [{ type: 'web_search_20250305', name: 'web_search', allowed_domains: OFFICIAL_DOMAINS }]
+        })
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      if (!data.content || !Array.isArray(data.content)) throw new Error('Respuesta inesperada');
+      const textParts = data.content.filter(b => b.type === 'text').map(b => b.text).filter(Boolean);
+      if (textParts.length > 0) finalText = textParts.join('\n');
+      if (data.stop_reason === 'end_turn' || !data.content.some(b => b.type === 'tool_use')) break;
+      typing.classList.add('searching');
+      apiMessages.push({ role: 'assistant', content: data.content });
+      const toolResults = data.content.filter(b => b.type === 'tool_use').map(b => ({ type: 'tool_result', tool_use_id: b.id, content: 'Search completed.' }));
+      apiMessages.push({ role: 'user', content: toolResults });
+    }
+    if (!finalText) throw new Error('Sin respuesta');
+    conversationHistory.push({ role: 'assistant', content: finalText });
+    typing.className = 'typing-indicator';
+    addMessage(finalText, 'ai');
+    if (currentMode === 'documento') addDownloadButton(finalText);
+  } catch (err) {
+    typing.className = 'typing-indicator';
+    conversationHistory.pop();
+    let e = 'Error al procesar. ';
+    if (err.message.includes('403')) e += 'Error de autenticación.';
+    else if (err.message.includes('429')) e += 'Demasiadas solicitudes.';
+    else if (err.message.includes('Failed to fetch')) e += 'Sin conexión.';
+    else e += 'Intenta de nuevo.';
+    addMessage(e, 'ai');
+    console.error(err);
+  }
+  sendBtn.disabled = false;
+  input.disabled = false;
+  input.focus();
+}
+
+// ADD MESSAGE
+function addMessage(text, type) {
+  const container = document.getElementById('chatMessages');
+  const typing = document.getElementById('typingIndicator');
+  const div = document.createElement('div');
+  div.className = 'live-msg live-msg-' + (type === 'user' ? 'user' : 'ai');
+  if (type === 'ai') {
+    let s = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    s = s.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')
+      .replace(/`(.*?)`/g,'<code style="font-family:JetBrains Mono,monospace;background:rgba(201,168,76,0.1);padding:2px 6px;border-radius:4px;font-size:0.82rem;color:#c9a84c">$1</code>')
+      .replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" style="color:#c9a84c;text-decoration:underline">$1</a>')
+      .replace(/^### (.*$)/gm,'<strong style="font-size:1rem;display:block;margin:8px 0 4px">$1</strong>')
+      .replace(/^- (.*$)/gm,'• $1').replace(/^\d+\. (.*$)/gm,'▸ $1')
+      .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+    div.innerHTML = s;
+  } else { div.textContent = text; }
+  container.insertBefore(div, typing);
+  container.scrollTop = container.scrollHeight;
+}
+
+// DOWNLOAD
+function addDownloadButton(text) {
+  const container = document.getElementById('chatMessages');
+  const typing = document.getElementById('typingIndicator');
+  const d = document.createElement('div');
+  d.style.cssText = 'align-self:flex-start;margin-top:-8px';
+  d.innerHTML = '<a class="doc-download-btn" onclick="downloadDoc()">📄 Descargar documento (.txt)</a>';
+  container.insertBefore(d, typing);
+  container.scrollTop = container.scrollHeight;
+  window._lastDoc = text;
+}
+function downloadDoc() {
+  if (!window._lastDoc) return;
+  const b = new Blob([window._lastDoc], { type: 'text/plain;charset=utf-8' });
+  const u = URL.createObjectURL(b);
+  const a = document.createElement('a'); a.href = u; a.download = 'documento_practicante.txt'; a.click();
+  URL.revokeObjectURL(u);
+}
+
+// SUGGESTIONS
+function useSuggestion(el) {
+  const t = el.textContent;
+  if (t.includes('Genera') || t.includes('Redacta')) setMode('documento', document.querySelectorAll('.mode-btn')[1]);
+  document.getElementById('chatInput').value = t;
+  document.querySelector('.suggested-queries').style.display = 'none';
+  sendMessage();
+}
+
+// FILE UPLOAD
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (file.size > 10*1024*1024) { alert('Máximo 10MB'); return; }
+  uploadedFileName = file.name;
+  document.getElementById('fileName').textContent = file.name + ' (' + (file.size/1024).toFixed(0) + ' KB)';
+  document.getElementById('fileInfo').classList.add('visible');
+  document.getElementById('fileUploadBtn').classList.add('has-file');
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (ext === 'txt') {
+    const r = new FileReader();
+    r.onload = function(e) { uploadedFileText = e.target.result; showWorkflows(); };
+    r.readAsText(file);
+  } else if (ext === 'pdf') { extractPdf(file); }
+  else if (ext === 'doc' || ext === 'docx') { extractDocx(file); }
+  else { alert('Formato no soportado. Usa PDF, Word o texto.'); removeFile(); }
+}
+
+async function extractPdf(file) {
+  if (!window.pdfjsLib) {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    document.head.appendChild(s);
+    await new Promise(r => { s.onload = r; });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+  try {
+    const ab = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+    let text = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const c = await page.getTextContent();
+      text += '--- Página ' + i + ' ---\n' + c.items.map(x => x.str).join(' ') + '\n\n';
+    }
+    uploadedFileText = text;
+    if (!text.trim()) { alert('No se pudo extraer texto. Puede ser un PDF escaneado.'); removeFile(); return; }
+    showWorkflows();
+  } catch (err) { alert('Error al leer PDF: ' + err.message); removeFile(); }
+}
+
+async function extractDocx(file) {
+  if (!window.mammoth) {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
+    document.head.appendChild(s);
+    await new Promise(r => { s.onload = r; });
+  }
+  try {
+    const ab = await file.arrayBuffer();
+    const result = await mammoth.extractRawText({ arrayBuffer: ab });
+    uploadedFileText = result.value;
+    if (!uploadedFileText.trim()) { alert('No se pudo extraer texto.'); removeFile(); return; }
+    showWorkflows();
+  } catch (err) { alert('Error al leer Word: ' + err.message); removeFile(); }
+}
+
+function removeFile() {
+  uploadedFileText = null; uploadedFileName = null;
+  document.getElementById('fileInput').value = '';
+  document.getElementById('fileInfo').classList.remove('visible');
+  document.getElementById('fileUploadBtn').classList.remove('has-file');
+  document.getElementById('workflowPanel').classList.remove('visible');
+}
+
+function showWorkflows() {
+  document.getElementById('workflowPanel').classList.add('visible');
+}
+
+// WORKFLOWS
+function runWorkflow(id) {
+  if (!uploadedFileText) { alert('Sube un documento primero'); return; }
+  const prompt = WF_PROMPTS[id];
+  if (!prompt) return;
+  setMode('analisis', document.querySelectorAll('.mode-btn')[2]);
+  document.getElementById('chatInput').value = prompt;
+  sendMessage();
+}
+
+// DRAG AND DROP
+const chatContainer = document.getElementById('chatContainer');
+const dropOverlay = document.getElementById('fileDropOverlay');
+let dragC = 0;
+if (chatContainer) {
+  chatContainer.addEventListener('dragenter', e => { e.preventDefault(); dragC++; dropOverlay.classList.add('active'); });
+  chatContainer.addEventListener('dragleave', e => { e.preventDefault(); dragC--; if (dragC === 0) dropOverlay.classList.remove('active'); });
+  chatContainer.addEventListener('dragover', e => e.preventDefault());
+  chatContainer.addEventListener('drop', e => {
+    e.preventDefault(); dragC = 0; dropOverlay.classList.remove('active');
+    const f = e.dataTransfer.files[0];
+    if (f) { const dt = new DataTransfer(); dt.items.add(f); document.getElementById('fileInput').files = dt.files; handleFileUpload({ target: document.getElementById('fileInput') }); }
+  });
+}
+
+// CALCULATORS
+function calcFiscal() {
+  const d = document.getElementById('fiscalDate').value;
+  const v = document.getElementById('fiscalType').value;
+  const r = document.getElementById('fiscalResult');
+  if (!d) { r.innerHTML = '⚠️ Ingresa fecha.'; r.classList.add('visible'); return; }
+  const start = new Date(d + 'T12:00:00');
+  if (v === 'caducidad' || v === 'prescripcion') {
+    const dl = new Date(start); dl.setFullYear(dl.getFullYear() + 5);
+    const f = v === 'caducidad' ? 'Art. 67 CFF (caducidad)' : 'Art. 146 CFF (prescripción)';
+    r.innerHTML = '<strong>Fecha límite: ' + fmtDate(dl) + '</strong><br><br>5 años desde ' + fmtDate(start) + '.<br>Fundamento: <strong>' + f + '</strong><br><br>⚠️ Verifica causas de interrupción o suspensión.';
+    r.classList.add('visible'); return;
+  }
+  const days = parseInt(v); let cur = new Date(start); let bd = 0; cur.setDate(cur.getDate() + 1);
+  while (bd < days) { if (cur.getDay() !== 0 && cur.getDay() !== 6) bd++; if (bd < days) cur.setDate(cur.getDate() + 1); }
+  r.innerHTML = '<strong>Fecha límite: ' + fmtDate(cur) + '</strong><br><br><strong>' + days + ' días hábiles</strong> desde ' + fmtDate(start) + '.<br>Fundamento: <strong>Art. 12 CFF</strong>.<br><br>⚠️ No descuenta días inhábiles del SAT. Verifica calendario oficial.';
+  r.classList.add('visible');
+}
+
+function calcLabor() {
+  const sal = parseFloat(document.getElementById('laborSalary').value);
+  const yrs = parseFloat(document.getElementById('laborYears').value);
+  const vac = parseFloat(document.getElementById('laborVacation').value) || 0;
+  const agui = parseFloat(document.getElementById('laborAguinaldo').value) || 0;
+  const r = document.getElementById('laborResult');
+  if (!sal || !yrs) { r.innerHTML = '⚠️ Ingresa salario y años.'; r.classList.add('visible'); return; }
+  const m3 = sal*90, d20 = sal*20*yrs, prima = Math.min(sal,2*260.34)*12*yrs, vacP = sal*vac*1.25, aguiP = (sal*15/12)*agui;
+  const total = m3+d20+prima+vacP+aguiP;
+  const $ = n => '$'+n.toLocaleString('es-MX',{minimumFractionDigits:2});
+  let h = '<strong>Indemnización: '+$(total)+'</strong><br><br>';
+  h += '▸ 3 meses (Art. 48 LFT): <strong>'+$(m3)+'</strong><br>';
+  h += '▸ 20 días/año (Art. 50 LFT): <strong>'+$(d20)+'</strong><br>';
+  h += '▸ Prima antigüedad (Art. 162 LFT): <strong>'+$(prima)+'</strong><br>';
+  if (vac>0) h += '▸ Vacaciones +25% (Arts. 79,80 LFT): <strong>'+$(vacP)+'</strong><br>';
+  if (agui>0) h += '▸ Aguinaldo prop. (Art. 87 LFT): <strong>'+$(aguiP)+'</strong><br>';
+  h += '<br>⚠️ Prima topada al doble de UMA. Verifica UMA vigente.';
+  r.innerHTML = h; r.classList.add('visible');
+}
+
+function fmtDate(d) {
+  const m = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  return d.getDate()+' de '+m[d.getMonth()]+' de '+d.getFullYear();
+}
+</script>
+</body>
+</html>
